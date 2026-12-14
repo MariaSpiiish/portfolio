@@ -1,3 +1,4 @@
+import { useTranslation } from "../../localization/LanguageContext";
 import { videoData } from "../../utils/constants";
 
 type PropsType = {
@@ -13,6 +14,7 @@ function Projects({
   setVideo,
   setIsVideoOpen,
 }: PropsType) {
+  const { t } = useTranslation();
   const handleAboutProjectClick = (id: string) => {
     setProject(id);
     setIsOpen(true);
@@ -25,12 +27,12 @@ function Projects({
 
   return (
     <section className="projects" id="projects">
-      <h2 className="section-title">Проекты</h2>
+      <h2 className="section-title">{t.projects}</h2>
       <ul className="projects__list">
         {videoData.map((item, i) => (
           <li key={i} className="projects__list-item">
             <div className="projects__list-item-header">
-              <h3 className="projects__title">{item.title}</h3>
+              <h3 className="projects__title">{t[item.titleKey]}</h3>
               <h3 className="projects__date">{item.date}</h3>
             </div>
             <video
@@ -43,14 +45,14 @@ function Projects({
               muted
               onClick={() => handleVideoClick(item.url)}
             >
-              Your browser does not support the video tag.
+              {t.videoFallback}
             </video>
             <div className="projects__list-item-footer">
               <button
                 className="projects__button projects__button_about"
                 onClick={() => handleAboutProjectClick(item.id)}
               >
-                О проекте
+                {t.aboutProject}
               </button>
               {item.link && (
                 <a
@@ -59,7 +61,7 @@ function Projects({
                   rel="noopener noreferrer"
                   className="projects__button projects__button_link"
                 >
-                  Результат
+                  {t.result}
                 </a>
               )}
             </div>

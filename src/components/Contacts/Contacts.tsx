@@ -1,3 +1,4 @@
+import { useTranslation } from "../../localization/LanguageContext";
 import { contactsData } from "../../utils/constants";
 import { Typography, Tooltip } from "antd";
 
@@ -34,9 +35,10 @@ const listItem = contactsData.map((item, i) => {
 });
 
 function Contacts() {
+  const { t } = useTranslation();
   return (
     <section className="contacts" id="contacts">
-      <h3 className="contacts__title">Контакты</h3>
+      <h3 className="contacts__title">{t.contacts}</h3>
       <ul className="contacts__list">
         {listItem}
       </ul>

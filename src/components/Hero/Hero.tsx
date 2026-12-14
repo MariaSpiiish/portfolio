@@ -1,9 +1,12 @@
+import { useTranslation } from "../../localization/LanguageContext";
+
 const Hero: React.FC = () => {
+  const { t } = useTranslation();
   return (
     <section className="hero">
       <div className="hero__container">
-        <h1 className="hero__title">Мария Лапшина</h1>
-        <h2 className="hero__subtitle">Full-stack разработчик</h2>
+        <h1 className="hero__title">{t.name}</h1>
+        <h2 className="hero__subtitle">{t.role}</h2>
       </div>
       <span className="hero__dash hero__dash_a" />
       <span className="hero__dash hero__dash_b" />
@@ -15,7 +18,7 @@ const Hero: React.FC = () => {
       <span className="hero__dash hero__dash_h" />
       <button className="hero__button">
         <a href="#projects" className="hero__link">
-          Посмотреть работы
+          {t.viewWork}
         </a>
       </button>
     </section>

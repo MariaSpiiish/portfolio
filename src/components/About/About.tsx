@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { about, stack } from "../../utils/constants";
 import { Link } from "react-router-dom";
+import { useTranslation } from "../../localization/LanguageContext";
 
 function About() {
+  const { t } = useTranslation();
   const selfie: string = new URL(`../../assets/selfie.jpg`, import.meta.url)
     .href;
   const goat: string = new URL(`../../assets/goat.jpg`, import.meta.url).href;
@@ -67,7 +69,7 @@ function About() {
 
   return (
     <section className="about" id="about">
-      <h2 className="section-title">Обо мне</h2>
+      <h2 className="section-title">{t.about}</h2>
       <div className="about__content">
         <div className="about__circle">
           <div className="about__img-wrapper">
@@ -95,7 +97,7 @@ function About() {
         </div>
 
         <div className="about__stack">
-          <h3 className="about__title">Стек</h3>
+          <h3 className="about__title">{t.stack}</h3>
           <div className="about__stack-container">
             <ul className="about__stack-list">
               {stack.frontend.map((item, i) => (
@@ -121,29 +123,15 @@ function About() {
           </div>
 
           <Link to="/qualifications" className="about__stack-button">
-            Курсы и сертификаты
+            {t.qualifications}
           </Link>
         </div>
 
         <div className="about__exp">
-          <h3 className="about__title">Опыт</h3>
-          <p className="about__exp-text">
-            Филолог по высшему образованию и повелитель нулей и единиц в душе.
-            Мне нравится разбираться в том, как устроены вещи, искать и находить
-            решения задач, видеть результат работы.
-          </p>
-          <p className="about__exp-text">
-            В веб-разработку я пришла в 2023 году после обучения в Яндекс
-            Практикум. Прошла путь от стажировки до full-stack разработки
-            коммерческой платформы онлайн-аукционов.
-          </p>
-          <p className="about__exp-text">
-            Сегодня я работаю с F#/.NET, React, Fable, Feliz, Elmish, MongoDB и
-            EventStore. Работаю над реализацией новых интерфейсов и
-            бизнес-функциональности, занимаюсь переработкой существующих страниц
-            и их технической оптимизацией. Больше всего люблю комплексные
-            задачи, затрагивающие и серверную логику и интерфейс.
-          </p>
+          <h3 className="about__title">{t.experience}</h3>
+          <p className="about__exp-text">{t.experience1}</p>
+          <p className="about__exp-text">{t.experience2}</p>
+          <p className="about__exp-text">{t.experience3}</p>
         </div>
       </div>
     </section>
