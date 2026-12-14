@@ -22,9 +22,14 @@
   font-weight: 400;
 }
 
-@media (max-width: 750px) {
+@media (max-width: 1024px) {
   .popup__project-container {
     width: 78vw;
-    height: 80vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .popup__project-container {
+    max-height: 80vh;
   }
 }
