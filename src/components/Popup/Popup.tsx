@@ -9,28 +9,6 @@ type PropsType = {
 
 const Popup = ({ setIsOpen, isOpen, children }: PropsType) => {
   const { t } = useTranslation();
-  const handleClickOutside = () => {
-    setIsOpen(false);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") {
-      setIsOpen(false);
-    }
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("keydown", handleKeyDown);
-    }
-
-    // Clean up event listeners when the popup is closed or component unmounts
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -48,15 +26,38 @@ const Popup = ({ setIsOpen, isOpen, children }: PropsType) => {
     setIsOpen(false);
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, setIsOpen]);
+
   return (
-    <div className={isOpen ? `popup popup_opened` : `popup`}>
+    <div
+      className={isOpen ? "popup popup_opened" : "popup"}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          setIsOpen(false);
+        }
+      }}
+    >
       <div className="popup__container">
         <button
           type="button"
           className="popup__close-button"
           aria-label={t.close}
           onClick={close}
-        ></button>
+        />
         {children}
       </div>
     </div>

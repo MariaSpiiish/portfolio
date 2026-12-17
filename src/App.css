@@ -20,3 +20,9 @@ html {
   margin: 20px 0;
   line-height: 2;
 }
+
+.hero,
+.footer,
+.about {
+  overflow-x: clip;
+}

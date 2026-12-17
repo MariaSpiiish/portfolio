@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane, faEnvelope } from "@fortawesome/free-regular-svg-icons";
 
 export const about: string =
-  "Runner  -  Traveller  -  Teacher  -  WebDev  -  Explorer";
+  "Runner  -  Traveller  -  WebDev  -  Teacher  -  Explorer";
 
 export const stack = {
   frontend: [
@@ -16,8 +16,9 @@ export const stack = {
     "Feliz",
     "Elmish",
     "Bulma",
+    "Tailwind CSS",
   ],
-  backend: ["F#", ".NET", "MongoDB", "EventStoreDB"],
+  backend: ["F#", ".NET", "MongoDB", "EventStoreDB", "NextJS", "PostgreSQL"],
   techs: [
     "Git",
     "REST API",
